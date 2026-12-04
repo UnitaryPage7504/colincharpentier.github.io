@@ -1223,7 +1223,7 @@
                         <span class="career-node"><i class="fas fa-brain"></i></span>
                         <article class="career-card">
                             <div class="career-meta"><span class="career-date">2026</span><span class="career-type">Stage</span></div>
-                            <h5>Stage EGIS Groupe</h5>
+                            <h5>Stage Egis Groupe</h5>
                             <p>Implémenter l'IA et le deep learning dans les processus de géomatique pour répondre aux enjeux de mobilité.</p>
                         </article>
                     </li>
@@ -1411,15 +1411,15 @@
             <h2 class="section-title">Mes Stages</h2>
             <div class="row g-4">
 
-                <!-- Stage EGIS Groupe 2026 (NOUVEAU) -->
+                <!-- Stage Egis Groupe 2026 (NOUVEAU) -->
                 <div class="col-md-6 col-lg-3">
                     <a href="Stage_EGIS.html" class="card h-100 shadow-sm fade-in">
                         <div class="card-body d-flex flex-column">
                             <div class="logo-container mb-3">
                                 <img src="https://upload.wikimedia.org/wikipedia/fr/5/5b/Logo-egis.gif"
-                                    alt="Logo EGIS Groupe" class="company-logo">
+                                    alt="Logo Egis Groupe" class="company-logo">
                             </div>
-                            <h5 class="card-title">EGIS Groupe - 2026</h5>
+                            <h5 class="card-title">Egis Groupe - 2026</h5>
                             <p class="card-text flex-grow-1">
                                 Implémenter l'IA dans les processus de géomatique pour répondre aux enjeux de mobilités.
                             </p>
@@ -1684,8 +1684,8 @@
                                 <small class="text-muted">Arpentage et modélisation BIM</small>
                             </div>
                              <div class="location-item internship-item mb-3 p-3 rounded bg-dark">
-                                <h6 class="mb-1">EGIS Groupe - Lyon</h6>
-                                <small class="text-muted">IA appliquée à la géomatique - Mai à Octobre 2026</small>
+                                <h6 class="mb-1">Egis Groupe - Lyon</h6>
+                                <small class="text-muted">Stage (mai à octobre 2026) puis CDD - IA appliquée à la géomatique</small>
                             </div>
                         </div>
                     </div>
@@ -1698,7 +1698,7 @@
                                     <select id="filter-type" class="form-select">
                                         <option value="all">Tous les lieux</option>
                                         <option value="education">Études</option>
-                                        <option value="internship">Stages</option>
+                                        <option value="internship">Stages & emplois</option>
                                         <option value="map">Cartes</option>
                                     </select>
                                 </div>
@@ -1902,11 +1902,11 @@
                 logo: "https://upload.wikimedia.org/wikipedia/fr/1/18/Logo_bourges_plus.png?20161021081244"
             },
             {
-                name: "EGIS Groupe - Lyon",
+                name: "Egis Groupe - Lyon",
                 type: "internship",
                 lat: 45.76767746507908,
                 lng:  4.8612819228820205,
-                description: "IA et Deep Learning pour la géomatique et la mobilité - 2026",
+                description: "Lieu de stage et d'emploi (CDD) : IA et Deep Learning pour la géomatique et la mobilité - 2026",
                 icon: "internship",
                 logo: "https://upload.wikimedia.org/wikipedia/fr/5/5b/Logo-egis.gif"
             },
@@ -2083,7 +2083,7 @@
 
                 // Titre du groupe
                 const groupTitle = group.type === 'education' ? '📚 Études' :
-                    group.type === 'internship' ? '💼 Stages' :
+                    group.type === 'internship' ? '💼 Stages & emplois' :
                         group.type === 'map' ? '🗺️ Cartes' : '🔍 Recherche';
 
                 popupContent += `<h6 style="margin: 0 0 15px 0; color: ${iconColors[group.icon]}; border-bottom: 2px solid ${iconColors[group.icon]}; padding-bottom: 5px;">${groupTitle}</h6>`;
@@ -2145,7 +2145,8 @@
             });
 
             // Recherche de lieux
-            document.getElementById('search-location').addEventListener('input', function (e) {
+            const searchInput = document.getElementById('search-location');
+            if (searchInput) searchInput.addEventListener('input', function (e) {
                 const searchTerm = e.target.value.toLowerCase();
                 markers.forEach(item => {
                     if (item.name.toLowerCase().includes(searchTerm)) {
@@ -2156,22 +2157,29 @@
                 });
             });
 
-            // Ajouter des événements de clic aux éléments de la liste
+            // Clic sur un lieu de la liste : zoom + ouverture de la popup
             document.querySelectorAll('.location-item').forEach(item => {
+                item.style.cursor = 'pointer';
                 item.addEventListener('click', function () {
-                    const locationName = this.querySelector('h6').textContent;
-                    // Trouver le marqueur correspondant
-                    const marker = markers.find(m => m.name === locationName);
-                    if (marker) {
-                        map.setView(marker.marker.getLatLng(), 10);
-                        marker.marker.openPopup();
+                    const locationName = this.querySelector('h6').textContent.trim();
+                    const group = Object.values(groupedLocations).find(g =>
+                        g.locations.some(l => l.name === locationName));
+                    const entry = group && markers.find(m => m.marker.getLatLng().lat === group.lat && m.marker.getLatLng().lng === group.lng && m.type === group.type);
+                    if (!entry) return;
+
+                    // Remettre le marqueur sur la carte s'il est masqué par un filtre
+                    if (!map.hasLayer(entry.marker)) entry.marker.addTo(map);
+
+                    // Sur mobile, faire défiler jusqu'à la carte
+                    if (window.innerWidth < 992) {
+                        document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
+
+                    map.flyTo(entry.marker.getLatLng(), 12, { duration: 1.2 });
+                    map.once('moveend', () => entry.marker.openPopup());
                 });
             });
         }
-
-        // Initialiser la carte une fois le DOM chargé
-        document.addEventListener('DOMContentLoaded', initMap);
 
         // Initialiser la carte une fois le DOM chargé
         document.addEventListener('DOMContentLoaded', initMap);

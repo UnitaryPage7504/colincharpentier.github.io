@@ -935,8 +935,9 @@
         .career-timeline { position: relative; list-style: none; margin: 0; padding: 0; }
         .career-line { position: absolute; top: 22px; left: 50%; width: 2px; margin-left: -1px;
             height: var(--line-h, 90%); background: rgba(255, 255, 255, 0.1); border-radius: 2px; }
-        .career-line-fill { width: 100%; height: 0; border-radius: 2px;
-            background: linear-gradient(var(--primary), var(--secondary) 80%, #3ddc97);
+        .career-line-fill { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; border-radius: 2px;
+            background: linear-gradient(#3ddc97, var(--secondary) 20%, var(--primary));
+            background-size: 100% var(--line-h, 100%); background-position: bottom; background-repeat: no-repeat;
             box-shadow: 0 0 14px rgba(108, 99, 255, 0.55); }
 
         .career-item { --accent: var(--primary); --accent-text: #a29cff; --on-accent: #fff;
@@ -944,7 +945,7 @@
         li.career-item:nth-of-type(even) { margin-left: 50%; padding: 0 0 2.5rem 3rem; }
         .career-item:last-child { padding-bottom: 0; }
         .career-item--stage { --accent: var(--secondary); --accent-text: #ff8fa5; }
-        .career-item--current { --accent: #3ddc97; --accent-text: #3ddc97; --on-accent: #08261a; }
+        .career-item--cdd { --accent: #3ddc97; --accent-text: #3ddc97; --on-accent: #08261a; }
 
         .career-node { position: absolute; top: 0; right: -22px; z-index: 1; width: 44px; height: 44px;
             display: grid; place-items: center; border-radius: 50%; font-size: 1rem;
@@ -1179,28 +1180,28 @@
             <h2 class="section-title">Carrière</h2>
             <ol class="career-timeline" id="careerTimeline">
                 <div class="career-line" aria-hidden="true"><div class="career-line-fill"></div></div>
-                    <li class="career-item career-item--formation">
-                        <span class="career-node"><i class="fas fa-graduation-cap"></i></span>
+                    <li class="career-item career-item--cdd">
+                        <span class="career-node"><i class="fas fa-briefcase"></i></span>
                         <article class="career-card">
-                            <div class="career-meta"><span class="career-date">2021 - 2024</span><span class="career-type">Formation</span></div>
-                            <h5>BUT Carrières Sociales</h5>
-                            <p>IUT de Bourges — découverte des enjeux territoriaux, sociaux et urbains.</p>
+                            <div class="career-meta"><span class="career-date">2026</span><span class="career-type">CDD</span></div>
+                            <h5>CDD chez Egis Groupe</h5>
+                            <p>Structuration de données géographiques et développement d’une interface WebSIG pour le suivi des travaux du projet de régénération de la Ligne des Alpes, en vue des Jeux olympiques d’hiver de 2030.</p>
                         </article>
                     </li>
                     <li class="career-item career-item--stage">
-                        <span class="career-node"><i class="fas fa-cube"></i></span>
+                        <span class="career-node"><i class="fas fa-brain"></i></span>
                         <article class="career-card">
-                            <div class="career-meta"><span class="career-date">2023</span><span class="career-type">Stage</span></div>
+                            <div class="career-meta"><span class="career-date">2026</span><span class="career-type">Stage</span></div>
+                            <h5>Stage Egis Groupe</h5>
+                            <p>Implémenter l'IA et le deep learning dans les processus de géomatique pour répondre aux enjeux de mobilité.</p>
+                        </article>
+                    </li>
+                    <li class="career-item career-item--stage">
+                        <span class="career-node"><i class="fas fa-water"></i></span>
+                        <article class="career-card">
+                            <div class="career-meta"><span class="career-date">2025</span><span class="career-type">Stage</span></div>
                             <h5>Stage Bourges Plus</h5>
-                            <p>Réalisation d'une scène 3D web sur le NPNRU et mise en valeur des données territoriales.</p>
-                        </article>
-                    </li>
-                    <li class="career-item career-item--stage">
-                        <span class="career-node"><i class="fas fa-building"></i></span>
-                        <article class="career-card">
-                            <div class="career-meta"><span class="career-date">2024</span><span class="career-type">Stage</span></div>
-                            <h5>Stage H4GEO - Montréal</h5>
-                            <p>Arpentage et collecte de données LiDAR pour la modélisation BIM d'écoles et de bâtiments publics.</p>
+                            <p>Dashboard ArcGIS sur le risque inondation dans le cadre du PICS, avec une dimension analyse territoriale et décisionnelle.</p>
                         </article>
                     </li>
                     <li class="career-item career-item--formation">
@@ -1212,26 +1213,27 @@
                         </article>
                     </li>
                     <li class="career-item career-item--stage">
-                        <span class="career-node"><i class="fas fa-water"></i></span>
+                        <span class="career-node"><i class="fas fa-building"></i></span>
                         <article class="career-card">
-                            <div class="career-meta"><span class="career-date">2025</span><span class="career-type">Stage</span></div>
-                            <h5>Stage Bourges Plus</h5>
-                            <p>Dashboard ArcGIS sur le risque inondation dans le cadre du PICS, avec une dimension analyse territoriale et décisionnelle.</p>
+                            <div class="career-meta"><span class="career-date">2024</span><span class="career-type">Stage</span></div>
+                            <h5>Stage H4GEO - Montréal</h5>
+                            <p>Arpentage et collecte de données LiDAR pour la modélisation BIM d'écoles et de bâtiments publics.</p>
                         </article>
                     </li>
                     <li class="career-item career-item--stage">
-                        <span class="career-node"><i class="fas fa-brain"></i></span>
+                        <span class="career-node"><i class="fas fa-cube"></i></span>
                         <article class="career-card">
-                            <div class="career-meta"><span class="career-date">2026</span><span class="career-type">Stage</span></div>
-                            <h5>Stage Egis Groupe</h5>
-                            <p>Implémenter l'IA et le deep learning dans les processus de géomatique pour répondre aux enjeux de mobilité.</p>
+                            <div class="career-meta"><span class="career-date">2023</span><span class="career-type">Stage</span></div>
+                            <h5>Stage Bourges Plus</h5>
+                            <p>Réalisation d'une scène 3D web sur le NPNRU et mise en valeur des données territoriales.</p>
                         </article>
                     </li>
-                    <li class="career-item career-item--current">
-                        <span class="career-node"><i class="fas fa-briefcase"></i></span>
+                    <li class="career-item career-item--formation">
+                        <span class="career-node"><i class="fas fa-graduation-cap"></i></span>
                         <article class="career-card">
-                            <div class="career-meta"><span class="career-date">2026</span><span class="career-type">CDD en cours</span></div>
-                            <h5>CDD chez Egis Groupe</h5>
+                            <div class="career-meta"><span class="career-date">2021 - 2024</span><span class="career-type">Formation</span></div>
+                            <h5>BUT Carrières Sociales</h5>
+                            <p>IUT de Bourges — découverte des enjeux territoriaux, sociaux et urbains.</p>
                         </article>
                     </li>
             </ol>
@@ -1685,7 +1687,7 @@
                             </div>
                              <div class="location-item internship-item mb-3 p-3 rounded bg-dark">
                                 <h6 class="mb-1">Egis Groupe - Lyon</h6>
-                                <small class="text-muted">Stage (mai à octobre 2026) puis CDD - IA appliquée à la géomatique</small>
+                                <small class="text-muted">Stage puis CDD - 2026</small>
                             </div>
                         </div>
                     </div>
@@ -1861,9 +1863,9 @@
                 type: "education",
                 lat: 48.12060,
                 lng: -1.70360,
-                description: "Master Géomatique Système d'Information Géographique & Analyse des Territoires (SIGAT) - 2023-2026",
+                description: "Master Géomatique Système d'Information Géographique & Analyse des Territoires (SIGAT) - 2024-2026",
                 icon: "education",
-                logo: "https://upload.wikimedia.org/wikipedia/fr/thumb/2/23/Logo_univ-rennes2-2016.svg/1180px-Logo_univ-rennes2-2016.svg.png"
+                logo: "https://upload.wikimedia.org/wikipedia/fr/2/23/Logo_univ-rennes2-2016.svg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original"
             },
             {
                 name: "IUT de Bourges",
@@ -1906,7 +1908,7 @@
                 type: "internship",
                 lat: 45.76767746507908,
                 lng:  4.8612819228820205,
-                description: "Lieu de stage et d'emploi (CDD) : IA et Deep Learning pour la géomatique et la mobilité - 2026",
+                description: "<strong>Stage (2026)</strong> : IA et Deep Learning pour la géomatique et la mobilité.<br><strong>CDD (2026)</strong> : Structuration de données géographiques et développement d’une interface WebSIG pour le suivi des travaux du projet de régénération de la Ligne des Alpes, en vue des Jeux olympiques d’hiver de 2030.",
                 icon: "internship",
                 logo: "https://upload.wikimedia.org/wikipedia/fr/5/5b/Logo-egis.gif"
             },
@@ -2319,10 +2321,12 @@
                 const top = tl.getBoundingClientRect().top;
                 const mid = window.innerHeight * 0.6;
                 const total = parseFloat(getComputedStyle(tl).getPropertyValue('--line-h')) || 0;
-                fill.style.height = Math.max(0, Math.min(total, mid - top - R)) + 'px';
+                // Barre pleine tout en haut de la page, elle se vide en descendant
+                const edge = Math.max(0, Math.min(total, mid - top - R));
+                fill.style.height = (total - edge) + 'px';
                 items.forEach(function (it) {
                     const n = it.querySelector('.career-node').getBoundingClientRect();
-                    it.classList.toggle('is-reached', n.top + R <= mid);
+                    it.classList.toggle('is-reached', (n.top - top) >= edge - 0.5);
                 });
             }
             function refresh() { layout(); update(); }
